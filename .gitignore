@@ -23,3 +23,6 @@ local.properties
 /app/build/
 /app/.cxx/
 /captures/
+
+# keep the Android root build script (the /build* rule above ignores it)
+!/build.gradle
