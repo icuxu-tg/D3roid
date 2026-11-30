@@ -1,0 +1,84 @@
+plugins {
+    id 'com.android.application'
+}
+
+def keystorePath = System.getenv("D3ROID_KEYSTORE")
+
+android {
+    namespace 'org.d3roid.launcher'
+    compileSdk 35
+    ndkVersion '27.0.12077973'
+
+    defaultConfig {
+        applicationId 'org.d3roid.launcher'
+        minSdk 24
+        targetSdk 35
+        versionCode 1
+        versionName '0.1.0'
+
+        ndk {
+            abiFilters 'arm64-v8a'
+        }
+
+        externalNativeBuild {
+            cmake {
+                arguments '-DANDROID_STL=c++_shared'
+                cppFlags '-fexceptions -frtti'
+            }
+        }
+    }
+
+    externalNativeBuild {
+        cmake {
+            path file('../CMakeLists.txt')
+            version '3.22.1'
+        }
+    }
+
+    signingConfigs {
+        release {
+            if (keystorePath != null && !keystorePath.isEmpty()) {
+                storeFile file(keystorePath)
+                storePassword System.getenv("D3ROID_KEYSTORE_PASSWORD")
+                keyAlias System.getenv("D3ROID_KEY_ALIAS")
+                keyPassword System.getenv("D3ROID_KEY_PASSWORD")
+            }
+        }
+    }
+
+    buildTypes {
+        debug {
+            jniDebuggable true
+        }
+        release {
+            minifyEnabled false
+            shrinkResources false
+            if (keystorePath != null && !keystorePath.isEmpty()) {
+                signingConfig signingConfigs.release
+            }
+        }
+    }
+
+    sourceSets {
+        main {
+            // Reuse the Java glue shipped with the SDL2 submodule (SDLActivity,
+            // SDLSurface, SDLControllerManager, ...) instead of vendoring it.
+            java.srcDirs += '../external/SDL2/android-project/app/src/main/java'
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    packagingOptions {
+        jniLibs {
+            useLegacyPackaging false
+        }
+    }
+
+    lint {
+        abortOnError false
+    }
+}

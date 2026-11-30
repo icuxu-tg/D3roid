@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="game_modes">
+        <item>base</item>
+        <item>d3xp</item>
+    </string-array>
+</resources>

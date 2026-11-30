@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">D3roid</string>
+
+    <string name="settings_title">D3roid — DOOM 3 для Android</string>
+    <string name="base_path_label">Путь к ресурсам (fs_basepath)</string>
+    <string name="base_path_default">/sdcard/D3roid</string>
+    <string name="game_label">Мод (fs_game)</string>
+    <string name="args_label">Аргументы командной строки</string>
+    <string name="args_hint">например: +set r_customWidth 1280</string>
+    <string name="launch">Запустить</string>
+    <string name="grant_storage">Доступ к хранилищу</string>
+    <string name="storage_needed">Для чтения .pk4 с /sdcard нужен доступ ко всем файлам</string>
+    <string name="launching">Запуск движка…</string>
+</resources>
